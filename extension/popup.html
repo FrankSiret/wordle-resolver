@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordle Cheat</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #121213;
+      color: #fff;
+    }
+
+    header {
+      background: #1a1a1b;
+      padding: 14px 16px;
+      border-bottom: 1px solid #3a3a3c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      background: #538d4e;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    main { padding: 14px 16px; }
+
+    /* State display */
+    #tried-section { margin-bottom: 14px; }
+    #tried-section h2 { font-size: 11px; color: #818384; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+
+    .tried-row {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .tile {
+      width: 36px; height: 36px;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; text-transform: uppercase;
+      background: #3a3a3c;
+      color: #fff;
+    }
+    .tile.G { background: #538d4e; }
+    .tile.Y { background: #b59f3b; }
+    .tile.B { background: #3a3a3c; }
+    .tile.empty { background: #1a1a1b; border: 1px solid #3a3a3c; }
+
+    /* Candidates */
+    #candidates-section { margin-bottom: 14px; }
+    #candidates-section h2 { font-size: 11px; color: #818384; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+
+    #candidates-list {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+
+    .candidate {
+      background: #1a1a1b;
+      border: 1px solid #3a3a3c;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.15s;
+    }
+    .candidate:hover { background: #538d4e; border-color: #538d4e; }
+    .candidate.best { border-color: #538d4e; color: #538d4e; }
+
+    /* Buttons */
+    .btn-row { display: flex; gap: 8px; margin-bottom: 10px; }
+
+    button {
+      flex: 1;
+      padding: 10px 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.85; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    #btn-refresh  { background: #3a3a3c; color: #fff; }
+    #btn-type     { background: #b59f3b; color: #fff; }
+    #btn-autosolve{ background: #538d4e; color: #fff; }
+    #btn-stop     { background: #3a3a3c; color: #fff; display: none; }
+
+    /* Status */
+    #status {
+      font-size: 12px;
+      color: #818384;
+      min-height: 20px;
+      text-align: center;
+    }
+    #status.ok  { color: #538d4e; }
+    #status.err { color: #e63946; }
+    #status.info{ color: #b59f3b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Wordle Cheat</h1>
+    <span class="badge">Solver</span>
+  </header>
+
+  <main>
+    <!-- Tried words visualisation -->
+    <section id="tried-section">
+      <h2>Board</h2>
+      <div id="tried-rows"></div>
+    </section>
+
+    <!-- Candidate words -->
+    <section id="candidates-section">
+      <h2>Candidates (<span id="count">—</span>)</h2>
+      <div id="candidates-list"></div>
+    </section>
+
+    <!-- Controls -->
+    <div class="btn-row">
+      <button id="btn-refresh">Refresh</button>
+      <button id="btn-type" disabled>Type Best</button>
+    </div>
+    <div class="btn-row">
+      <button id="btn-autosolve">Auto-Solve</button>
+      <button id="btn-stop">Stop</button>
+    </div>
+    <div id="status">Click Refresh to read the board</div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

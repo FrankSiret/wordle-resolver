@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s https://sito8943.github.io/wordle-clone/ 2>&1 | head -200)",
+      "WebSearch",
+      "Bash(find /c/Users/frank/Downloads/wordle-cheat -type f \\\\\\( -name \"*.html\" -o -name \"*.js\" -o -name \"*.css\" \\\\\\) 2>/dev/null | head -20)",
+      "WebFetch(domain:sito8943.github.io)"
+    ]
+  }
+}
