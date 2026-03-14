@@ -777,15 +777,17 @@ const WORDS = [
 
 /**
  * Busca palabras de Wordle que coincidan con las pistas dadas.
- * @param {string} pattern - Patrón de 5 letras, usa '*' para posición desconocida (ej: "p*a**")
- * @param {string} included - Letras que están en la palabra pero en otra posición
- * @param {string} excluded - Letras que NO están en la palabra
  * @param {Array<{word: string, result: string}>} triedWords - Palabras ya probadas con su resultado.
  *   result es un string de 5 chars: G=verde (posición correcta), Y=amarillo (letra presente, mala posición), B=negro (letra ausente)
  *   Ej: [{ word: "crane", result: "BGYYB" }]
  * @returns {string[]} Lista de palabras coincidentes
  */
-function wordle(pattern = "*****", included = "", excluded = "", triedWords = []) {
+function wordle(triedWords = []) {
+
+  const pattern = "*****";
+  const included = "";
+  const excluded = "";
+
   // Derivar restricciones adicionales de las palabras ya probadas
   const patternArr = pattern.split('');
   const mustInclude = new Set(included);
@@ -853,17 +855,13 @@ function wordle(pattern = "*****", included = "", excluded = "", triedWords = []
   return results;
 }
 
-// Ejemplos:
-// Solo patrón manual:
-// wordle("p*a**", "l", "hoe")
-
+// Ejemplo:
 // Con palabras ya probadas:
-// wordle("*****", "", "", [
+// wordle([
 //   { word: "crane", result: "BGYYB" },  // c=ausente, r=posición correcta, a=presente, n=presente, e=ausente
 //   { word: "train", result: "BGGBB" },
 // ]);
 
-wordle("*****", "", "", [
-  { word: "aeiou", result: "BYGBB" },
-  { word: "spice", result: "GBGGG" },
+wordle([
+  { word: "aeiou", result: "BYGBY" },
 ]);
