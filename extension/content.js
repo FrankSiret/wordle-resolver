@@ -225,7 +225,6 @@ function pressKey(key) {
   for (const target of targets) {
     if (!target) continue;
     for (const type of eventTypes) {
-      console.log(`[Typing] Dispatching ${type} for key "${key}" on`, target);
       target.dispatchEvent(new KeyboardEvent(type, {
         key: key === 'ENTER' ? 'Enter' : key === 'BACKSPACE' ? 'Backspace' : key,
         code: key === 'ENTER' ? 'Enter' : key === 'BACKSPACE' ? 'Backspace' : `Key${key.toUpperCase()}`,

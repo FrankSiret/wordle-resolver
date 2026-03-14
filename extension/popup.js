@@ -72,7 +72,6 @@ function setStatus(msg, type = '') {
   const el = document.getElementById('status');
   el.textContent = msg;
   el.className = type;
-  console.log('[Popup] ', msg, type);
 }
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -189,8 +188,8 @@ async function stopSolve() {
 // ── Boot ──────────────────────────────────────────────────────────────────────
 document.getElementById('btn-refresh').addEventListener('click', refresh);
 document.getElementById('btn-type').addEventListener('click', () => typeWord(currentBest));
-// document.getElementById('btn-autosolve').addEventListener('click', autoSolve);
-// document.getElementById('btn-stop').addEventListener('click', stopSolve);
+document.getElementById('btn-autosolve').addEventListener('click', autoSolve);
+document.getElementById('btn-stop').addEventListener('click', stopSolve);
 
 // Auto-refresh when popup opens
 refresh();
